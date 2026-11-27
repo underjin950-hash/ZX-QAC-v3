@@ -1,13 +1,14 @@
-ZX-QAC v2 EVALUATION LICENSE AGREEMENT (DRAFT)
+ZX-QAC v3 EVALUATION LICENSE AGREEMENT (DRAFT)
 ==============================================
-NOTICE: THIS DOCUMENT IS A DRAFT EVALUATION LICENSE PROVIDED FOR INITIAL
-EVALUATION DISTRIBUTION ONLY AND DOES NOT CONSTITUTE LEGAL ADVICE.
+NOTICE: DRAFT TERMS FOR DISCUSSION ONLY. NO EVALUATION RIGHTS ARE GRANTED
+BY PUBLICATION OF THIS DOCUMENT. THESE TERMS APPLY ONLY IF SEPARATELY
+AGREED IN WRITING AND AN EVALUATION PACKAGE IS AUTHORIZED FOR DELIVERY.
 NO OPEN-SOURCE LICENSE (SUCH AS MIT, APACHE, OR BSD) IS GRANTED.
 
 1. Grant of Limited Evaluation License
    Subject to the terms below, the Author grants you ("Evaluator") a
    non-exclusive, non-transferable, revocable, royalty-free license solely
-   to execute the accompanying binary-only executable ("ZX-QAC v2 Demo") on
+   to execute the accompanying binary-only executable ("ZX-QAC v3 Demo") on
    Apple Silicon macOS hardware that you own or control for the sole purpose
    of internally evaluating performance, pixel accuracy, energy efficiency,
    and memory usage in connection with a potential commercial license or full
@@ -15,10 +16,10 @@ NO OPEN-SOURCE LICENSE (SUCH AS MIT, APACHE, OR BSD) IS GRANTED.
 
 2. Restrictions
    Evaluator shall NOT:
-   (a) use the ZX-QAC v2 Demo in any commercial product, production workflow,
+   (a) use the ZX-QAC v3 Demo in any commercial product, production workflow,
        hosted service, or revenue-generating activity;
    (b) redistribute, sell, sublicense, lease, lend, or publicly mirror the
-       ZX-QAC v2 Demo binary or archive to third parties;
+       ZX-QAC v3 Demo binary or archive to third parties;
    (c) extract, wrap, or invoke the binary as a runtime library or backend
        for other applications;
    (d) reverse engineer, decompile, disassemble, or attempt to derive the
@@ -28,14 +29,14 @@ NO OPEN-SOURCE LICENSE (SUCH AS MIT, APACHE, OR BSD) IS GRANTED.
    (e) remove or obscure any copyright, evaluation, or license notices.
 
 3. Ownership & Intellectual Property
-   All right, title, and interest in and to ZX-QAC v2 and the ZX-QAC v2 Demo
-   remain exclusively with the Author. Nothing in this Draft grants any
-   patent license, source-code access, or ownership right. Full source code
-   and commercial rights are available solely under a separately executed
-   commercial license or asset purchase agreement.
+   No ownership interest in ZX-QAC v3 or its evaluation package is
+   transferred under these draft evaluation terms. Applicable rights and
+   the scope of any acquisition are subject to separate written agreement. Nothing in this Draft grants any
+   patent license, source-code access, or ownership right. Any source-code access and commercial rights require a separately executed
+   commercial license or asset purchase agreement, subject to agreed scope.
 
 4. No Warranty & Limitation of Liability
-   THE ZX-QAC v2 DEMO IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   THE ZX-QAC v3 DEMO IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
    EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION WARRANTIES OF
    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
    IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
@@ -44,4 +45,4 @@ NO OPEN-SOURCE LICENSE (SUCH AS MIT, APACHE, OR BSD) IS GRANTED.
 5. Term & Termination
    This evaluation right terminates automatically upon breach of any
    restriction above or upon notice by the Author. Upon termination,
-   Evaluator must delete all copies of the ZX-QAC v2 Demo.
+   Evaluator must delete all copies of the ZX-QAC v3 Demo.
