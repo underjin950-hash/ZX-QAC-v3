@@ -19,6 +19,20 @@ Selected internal measurements on Apple M6, using a corrected Apple Accelerate v
 
 Zero output mismatches were reported for these measured comparisons. The 24MP baseline time is omitted because the supplied summary reports the speedup rather than the direct timing.
 
+## Public Benchmark Preview (Apple Silicon macOS)
+
+A standalone, offline benchmark-only preview has been prepared for three fixed 4K, 33 × 33 workloads:
+
+- RGB888 dilation
+- RGB888 morphological gradient
+- ARGBF32 dilation, preserving alpha
+
+[Check GitHub Releases for the preview ZIP](https://github.com/underjin950-hash/ZX-QAC-v3--/releases). **Upload pending; no public binary is available yet.**
+
+The preview is not a general-purpose SDK. It compares real on-device execution with Apple vImage and checks output accuracy. Internal testing of the preview reported zero output mismatches in all three cases. The full engine's 24-hour soak and final uncontended performance comparison against the original build are still pending completion. The headline figures above are full-engine internal measurements, not guaranteed preview results.
+
+When the preview is available, download only the named public benchmark ZIP from Releases. Extract it, verify the included file checksums with `shasum -a 256 -c SHA256SUMS.txt` in the extracted folder, and run `./ZX-QAC-Benchmark --quick` in Terminal. No administrator access is required. The preview is ad-hoc signed, not Apple-notarized; macOS may require individual approval via System Settings → Privacy & Security → Open Anyway. Do not disable system-wide security protections. Consult the evaluation terms included with the preview.
+
 ## Engine capabilities
 
 - 15 pixel formats across unsigned 8-bit, unsigned 16-bit and 32-bit floating-point data; grayscale, RGB, RGBA, BGRA and ARGB.
