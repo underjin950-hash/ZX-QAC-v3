@@ -35,6 +35,8 @@ See [benchmark results and limitations](BENCHMARK_RESULTS.md) for the precise co
 
 ## Commercial acquisition
 
+**Asking price for full technology acquisition: $4,900 (negotiable).**
+
 The engine is offered for potential full technology acquisition, with the transfer scope and included assets to be agreed in a written contract. A local macOS ARM64 evaluation package exists but is not publicly distributed. Prospective buyers can contact the repository owner or the existing sales listing to discuss evaluation access and acquisition terms.
 
 This repository contains public documentation only. **No source code, executable, downloadable SDK, or open-source license is provided.** Evaluation distribution remains subject to agreed terms and unresolved rights and signing checks. See [draft evaluation terms](EVALUATION_LICENSE.txt).
