@@ -80,7 +80,7 @@ See [benchmark results and limitations](BENCHMARK_RESULTS.md) for the precise co
 
 ## Acquisition & Contact
 
-**Asking price for full technology acquisition: $4,900 (negotiable).**
+**Asking price for full technology acquisition: $3,900 (negotiable).**
 
 The acquisition scope covers strictly the standalone 2D CPU mathematical morphology codebase (**Schedule A**), separated cleanly from Seller's other independent engines (**Schedule B**), with exact transfer scope and terms to be executed in a written Asset Purchase Agreement (APA). Prospective buyers can evaluate the published 3-workload Public Benchmark Preview on GitHub Releases or contact the owner to discuss due diligence and acquisition terms.
 
