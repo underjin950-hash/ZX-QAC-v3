@@ -2,7 +2,7 @@
 
 **A specialized CPU image-morphology engine for high-resolution vision pipelines. Available for acquisition discussions.**
 
-ZX-QAC v3 is a native C++20 engine with a C11 ABI, optimized for ARM64 NEON and validated internally on Apple Silicon. It targets flat rectangular 2D morphological filtering in applications such as industrial inspection, document imaging and machine vision.
+ZX-QAC v3 is a native C++20 engine with a C11 ABI, optimized for ARM64 NEON and validated internally on Apple Silicon macOS and on a physical Android ARM64 device. It targets flat rectangular 2D morphological filtering in applications such as industrial inspection, document imaging and machine vision.
 
 ## Performance highlights (Full Engine Internal Measurements — `374acb7`)
 
@@ -19,6 +19,12 @@ Selected internal measurements on Apple M6 (`Mac18,5`, 12 logical cores, 16 GiB 
 | 24MP grayscale U8 dilation | 1.840 ms | 0.636 ms | **2.89×** |
 
 Zero output mismatches were reported for these measured comparisons. These headline figures are full-engine internal measurements (`374acb7`), separate from the standalone public benchmark preview builds below.
+
+## Android ARM64 device results
+
+ZX-QAC v3 (`374acb7`) ran natively with NEON on a physical Samsung `SM-F971N` (Qualcomm `SM8850`, Android 17). All **719,880 correctness checks** passed across 15 pixel formats and seven operations. ZX-QAC was faster in **336 of 339** matched-output comparisons against OpenCV 4.14.0 with KleidiCV 26.06 at 1080p, 4K and 24MP with 1 or 4 configured threads. It was slower in the other three cases.
+
+The continuous-load run stopped when Android reached the `CRITICAL` thermal state after about six minutes. See the [Android benchmark details](BENCHMARK_RESULTS.md#6-android-arm64-device-validation-374acb7) for the slowest comparison, test counts and measurement limits.
 
 ## Public Benchmark Preview (Currently Published vs. Unreleased Local Candidate)
 
@@ -74,7 +80,7 @@ You can also double-click `Run-Benchmark.command` to run the benchmark and save 
 
 - **24-Hour Mixed-Workload Soak Test (`374acb7`) — PASS**: Completed `86,400.010s / 86,400s` (`100.00%`, single session, `1,440` intervals), **`3,524,294` mixed cycles**, **`0` compute errors**, **`0` scratch-cap violations**, final process RAM `593.52 MiB` (`+0.45 MiB` vs `593.06 MiB` baseline; 24h range `593.33–593.55 MiB`), max `NSProcessInfo.thermalState = 0` (`Nominal`) throughout all 24 hours *(initial ~3m 02s overlapped a stopped v2 soak; 99.79% ran solo)*.
 - **Core Tests & Sanitizers**: Isolated buyer-source build (`-Wall -Wextra -Werror`), C++20 and C11 ABI integration, full regression suite (`0` failures), ASan+UBSan (`0` findings), TSan (`0` races), macOS `/usr/bin/leaks` (`0` bytes leaked), and `96/96` scratch-budget audit cases all passed on Apple Silicon macOS.
-- **Platform Scope**: Apple Silicon macOS is the measured platform; iOS and Android ARM64 cross-compilation have been verified, while physical mobile-device runtime and Linux ARM64 execution have not been verified locally. No optimized x86-64 or Windows support is offered.
+- **Platform Scope**: Native runtime was tested on Apple Silicon macOS and the Samsung Android ARM64 device listed above. iOS ARM64 was verified by cross-compilation. Physical iOS runtime and Linux ARM64 runtime remain unverified. No optimized x86-64 or Windows support is offered.
 
 See [benchmark results and limitations](BENCHMARK_RESULTS.md) for the precise comparison scope.
 
@@ -93,4 +99,4 @@ This repository provides public documentation and links to the standalone 3-work
 - **Internal Engineering IP Audit**: Completed internally (`0` third-party libraries, `0` copyleft/GPL dependencies, `0` excluded/HOLD research code). **Independent external patent counsel Freedom-to-Operate (FTO) review has not been completed.**
 - **AI-Assisted Development Notice**: AI coding assistants were used under the owner's architectural direction, specification, and verification.
 - **No Unverified Legal Warranties**: **No granted patent, patent non-infringement guarantee, blanket exclusive statutory copyright warranty over unseparated AI-assisted code lines, existing commercial customers, or active revenue is claimed.** Transfer is structured around closed-source trade secret / confidential know-how, human specifications/architecture, and written APA terms.
-- **Measurement Scope**: All results are internal measurements on one host, not independent certification. Headline speedups apply only to the stated image format, operation, kernel, host, and comparison mode. OpenCV, Intel IPP, and HALCON have not been directly benchmarked against this version, and no promotional whole-system energy-reduction multiplier is claimed.
+- **Measurement Scope**: These are internal measurements from the listed devices. The vImage comparison applies to Apple M6, and the OpenCV/KleidiCV comparison applies to the tested Android device. Results are specific to the stated workloads and comparison settings. Direct comparisons with Intel IPP and HALCON and Android energy measurements remain unverified.
