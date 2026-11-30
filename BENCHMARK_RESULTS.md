@@ -3,10 +3,11 @@
 ## 1. Scope and environment
 
 - Hardware: Apple M6 (`Mac18,5`), 12 CPU cores (`L0:2+L1:4+L2:6`), 16 GiB unified memory, macOS `27.2.1` (`arm64`).
-- Primary measured platform: macOS on Apple Silicon.
+- Android runtime platform: physical Samsung `SM-F971N`, Qualcomm `SM8850`, Android 17, native `arm64-v8a` with NEON.
 - Workloads: flat rectangular 2D image morphology (`374acb7`).
-- Measurements: internal engineering results on one host, not independently audited.
-- Comparison: Apple Accelerate `vImage`, equal configured worker count (12). Equal worker counts do not imply identical actual core utilization.
+- Measurements: internal engineering results on the listed devices. Independent verification is pending.
+- macOS comparison: Apple Accelerate `vImage`, with 12 configured workers on each side. Actual core utilization may differ.
+- Android comparison: OpenCV 4.14.0 with KleidiCV 26.06 on the same phone, detailed in section 6.
 
 The updated comparison harness uses the SDK-recommended `vImageMax_*` / `vImageMin_*` functions for flat rectangular morphology with pre-allocated `tempBuffer` and multithreaded RGB conversion and alpha-restoration parity. Native `vImage` scheduling (`NativeMax`) is reported separately where shown and is not used for the full-engine headline speedups below.
 
@@ -64,7 +65,8 @@ To avoid conflating binaries, results are separated strictly by build:
 | Heap scratch-budget audit (`maxScratchBytes`) | PASS (96/96) |
 | GNU GCC compilation on macOS | PASS |
 | iOS ARM64 SDK cross-compilation | PASS (compile only; physical runtime unverified) |
-| Android ARM64 NDK cross-compilation | PASS (compile only; physical runtime unverified) |
+| Android ARM64 NDK cross-compilation | PASS |
+| Android ARM64 native runtime on Samsung `SM-F971N` | PASS (719,880 correctness checks, see section 6) |
 
 ## 5. Completed 24-hour mixed-workload soak test (`374acb7`)
 
@@ -78,10 +80,22 @@ Completed on Apple M6 (`benchmarks/v3_soak_24h_live.log`, `benchmarks/v3_soak_24
 - **Thermal & Process CPU Energy**: Max `NSProcessInfo.thermalState = 0` (`Nominal`) throughout all 24 hours; `proc_pid_rusage` process CPU power median `18.00 W`, cumulative `1,585,862.5 J`.
 - **Execution Note**: The first ~3m 02s (`0.21%`) overlapped a stopped v2 soak test; the remaining `99.79%` ran standalone. Process memory in this multi-context stress harness is not equivalent to per-operation scratch usage.
 
-## 6. Limitations, IP boundary and commercial status
+## 6. Android ARM64 device validation (`374acb7`)
+
+| Check | Internal result |
+|---|---|
+| Device and execution | Physical Samsung `SM-F971N`, Qualcomm `SM8850`, Android 17, native ARM64 NEON |
+| Correctness | **719,880/719,880 checks passed** across 15 pixel formats and seven morphology operations |
+| Matched-output performance | **336/339 faster**, three slower, against OpenCV 4.14.0 with KleidiCV 26.06. The matrix covered 1080p, 4K and 24MP with 1 or 4 configured threads. |
+| Largest observed slowdown | About **21% higher median latency** than the KleidiCV SME path for 1080p RGBA8888 3 × 3 dilation with one thread |
+| Continuous load | About six minutes, ending when Android reported `CRITICAL` thermal status. The run processed **69,727 frames** and completed **175 output checks with zero errors**. |
+
+Ten-minute stability at maximum load remains unverified. Starting temperatures differed between the thermal comparison runs, so a thermal advantage remains unverified. Android energy use and comparative scratch-memory usage remain unverified.
+
+## 7. Limitations, IP boundary and commercial status
 
 - **Public Binary Status**: `v3.0.0-preview.1` is published on GitHub Releases (ad-hoc signed, unnotarized); the local candidate (`v3.0.0-preview.2-candidate`) is held locally pending separate release approval. No source code is published in this repository.
-- **Independent Verification & Competitors**: No independent third-party performance audit and no direct benchmark against OpenCV, Intel IPP, or HALCON have been performed locally.
+- **Independent Verification & Competitors**: The direct OpenCV/KleidiCV comparison covers the Android device in section 6. Independent third-party verification and direct comparisons with Intel IPP and HALCON remain unverified.
 - **Energy Telemetry Boundary**: `proc_pid_rusage(RUSAGE_INFO_V6)` reports OS-attributed process CPU energy only—not system AC wall power, whole-SoC/DRAM/display/fan power, or physical die temperature. No promotional whole-system energy-reduction percentage or multiplier is claimed.
-- **Platform Scope**: No validated optimized x86-64 or Windows implementation; physical mobile (iOS/Android) and Linux ARM64 execution are unverified locally.
+- **Platform Scope**: Native execution was tested on Apple Silicon macOS and the one Android ARM64 device listed in section 6. iOS ARM64 was verified by cross-compilation. Physical iOS runtime, Linux ARM64 execution, and optimized x86-64 or Windows implementations remain unverified.
 - **IP, Copyright & FTO Boundary**: Internal engineering IP/clean-room audit is completed (`0` third-party libraries, `0` copyleft code, `0` excluded/HOLD research code, Schedule A vs. Schedule B asset boundary defined). **Independent external patent counsel FTO review has not been completed.** AI coding assistants were used under human direction/review; **no patent non-infringement guarantee or blanket exclusive statutory copyright warranty is made.** Final rights transfer (trade secret/know-how, human architecture/specs, Schedule A source) is subject to written APA execution (**asking price `$3,900` negotiable, Escrow.com supported**).
