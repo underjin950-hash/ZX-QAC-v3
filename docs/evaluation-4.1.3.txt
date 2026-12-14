@@ -1,0 +1,32 @@
+ZX-QAC v4.1.3-Final — ZERO-SOURCE EVALUATION LICENSE AGREEMENT
+==============================================================
+Copyright (c) 2026 ZX-QAC Rights Holder ("Licensor"). All rights reserved.
+
+1. GRANT OF EVALUATION LICENSE
+   Subject to the terms of this Agreement, the Licensor grants the Evaluator a
+   limited, non-exclusive, non-transferable, revocable license to install and
+   execute the precompiled binary artifacts in this ZX-QAC v4.1.3-Final
+   Zero-Source Evaluation Kit (including C11 ABI 3.0.0 native libraries and
+   zxqac 4.1.0 cp310-abi3 Python wheels) solely for internal technical
+   evaluation, benchmarking, and proof-of-concept validation on Windows x86-64,
+   Linux x86-64, and macOS ARM64 systems.
+
+2. RESTRICTIONS
+   The Evaluator shall NOT:
+   (a) deploy, embed, or ship any binary from this Evaluation Kit in commercial
+       or production products, SaaS endpoints, or customer-facing systems;
+   (b) redistribute, sublicense, sell, lease, or publish any part of this
+       Evaluation Kit to third parties;
+   (c) reverse-engineer, decompile, disassemble, or attempt to reconstruct the
+       underlying source code or proprietary SIMD micro-architecture of the
+       precompiled binaries, except to the extent expressly permitted by law.
+
+3. NO SOURCE CODE INCLUDED
+   This Evaluation Kit intentionally omits all C++/C algorithm implementation
+   source files (.hpp / .cpp / .c / .mm). Full C++20/C11 source ownership,
+   clean-room IP rights schedule, and perpetual commercial rights are delivered
+   separately under the ZX-QAC v4.1.3-Final Full Commercial Handover Package.
+
+4. WARRANTY DISCLAIMER
+   The Evaluation Kit is provided "AS IS" solely for evaluation purposes without
+   warranty of any kind.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZX-QAC | Benchmark methodology</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="frame docs-body">
+    <p><a href="../index.html#benchmarks">ZX-QAC benchmarks</a></p>
+    <h1>Benchmark methodology</h1>
+    <p>Archived native benchmarks of ZX-QAC v4.1.3-Final, commit <code>bd70485</code>. Each time is the median of its workload’s timed samples.</p>
+    <h2>Environment and sampling</h2>
+    <ul>
+      <li>Windows x64 used AMD EPYC 9V45, MSVC 19.52, and OpenCV 4.13.0.</li>
+      <li>Linux x64 used AMD EPYC 7763, GCC 15.2, and OpenCV 4.10.0.</li>
+      <li>Both x64 hosts used AVX2, two threads per implementation, two warmups, and 15 timed iterations in an interleaved A/B/B/A order.</li>
+      <li>macOS used Apple M6, Apple Clang 21.0, and 12 threads. These are standalone native timings.</li>
+    </ul>
+    <h2>Comparison scope</h2>
+    <p>Each x64 run has 227 rows. Of these, 226 time a ZX-QAC implementation against an OpenCV baseline. One row compares ZX-QAC’s pooled call with a fresh ZX-QAC context. The OpenCV timing rows yield geometric means of 2.76× on Windows and 2.59× on Linux.</p>
+    <p>On each x64 host, 153 integer rows were bit-exact and 69 FP32 rows passed a 1e-5 tolerance. Four OpenCV-timed rows were excluded from direct output checks because the implementations differ in BT.601 luma rounding or Bernsen thresholding. The 4K BGR888 OCR example is a timing-only comparison. The 4K GrayU8 AOI example passed direct mask, defect-count, and bounding-box checks.</p>
+    <p>At 3840 × 2160 with two threads and AVX2, the Windows peak of 14.12× was GrayU8 Bernsen 33×33 (3.8279 ms vs 54.0494 ms, timing only because the formulas differ). The Linux peak of 8.21× was RGBAF32 morphological gradient 65×65 (54.7795 ms vs 449.6858 ms, output checked). Times list ZX-QAC first. These peaks describe individual cases.</p><p>Separate internal validation passed 12,360 cases.</p>
+    <h2>CSV evidence</h2>
+    <ul>
+      <li><a href="windows_x86_64_bench.csv">Windows x64 timing and output-check CSV</a></li>
+      <li><a href="ubuntu_x86_64_bench.csv">Linux x64 timing and output-check CSV</a></li>
+      <li><a href="macos_arm64_bench.csv">macOS ARM64 native timing CSV</a></li>
+    </ul>
+    <p>Download the CSVs and the <a href="verify-timings.py">timing summary script</a> into one folder, then run <code>python verify-timings.py</code> to recalculate row counts and the comparative geometric means.</p>
+    <h2>Measure on your system</h2>
+    <p>Install the matching evaluation wheel, then run <code>python eval_quickstart.py</code>. The stock script generates input with a fixed seed, runs two warmups and times 15 calls using preallocated output buffers. Record your OS, CPU, wheel version, and NumPy version with the results. This Python benchmark reports your local ZX-QAC timings. The native OpenCV figures above are archived measurements on the stated hardware and toolchains.</p>
+    <p><a href="installation.html">Installation and API guide</a></p>
+  </main>
+</body>
+</html>

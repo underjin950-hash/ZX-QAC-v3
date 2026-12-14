@@ -1,21 +1,24 @@
-# ZX-QAC v4.1.3-Final
+# ZX-QAC v4.1.3
 
-ZX-QAC is a native image-processing SDK for morphological filters, OCR preprocessing, and automated optical inspection (AOI).
+Native CPU image processing for document cleanup, OCR preprocessing and automated optical inspection. Use C ABI 3.0.0 from C, C++ or C#, or the zxqac 4.1.0 Python wheel.
 
-## Measured performance
+[Product and pricing](https://underjin950-hash.github.io/ZX-QAC-v3/) · [Evaluation release](https://github.com/underjin950-hash/ZX-QAC-v3/releases/tag/v4.1.3-eval) · [Installation](https://underjin950-hash.github.io/ZX-QAC-v3/docs/installation.html) · [Public support](https://github.com/underjin950-hash/ZX-QAC-v3/issues)
 
-| Platform or workload | Result |
+## Try a local workflow
+
+[Watch the 21-second demo](https://underjin950-hash.github.io/ZX-QAC-v3/lab/walkthrough.mp4) or [build the C client](lab/README.md). The [sample ZIP](https://underjin950-hash.github.io/ZX-QAC-v3/lab/ZX-QAC-Image-Lab.zip) includes an optional Python image front end, two synthetic inputs and three reference outputs generated with the v4.1.3 C library on Apple Silicon. The SDK is downloaded separately.
+
+| Synthetic input | SDK output |
 | --- | --- |
-| Windows x64 benchmark suite | 2.75× geometric-mean speedup, up to 14.12× |
-| Linux x64 benchmark suite | 2.58× geometric-mean speedup, up to 8.21× |
-| 4K OCR single-pass pipeline | Over 90% less memory traffic |
-| macOS ARM64 Python, 4K BGR888 OCR with a preallocated output | 1.966 ms p50 / 508.7 FPS |
+| ![Uneven light](lab/sheet.png) | ![Binary image for OCR](lab/ocr.png) |
+| ![Surface with scratches](lab/surface.png) | ![Bright and dark feature mask](lab/aoi.png) |
 
-The Windows and Linux suite summaries include 227 rows per OS. Each has 222 direct OpenCV output comparisons, including floating-point comparisons with a tolerance. The macOS results are standalone measurements.
+These examples were built by the publisher. We invite developers to [volunteer for a prototype evaluation](https://github.com/underjin950-hash/ZX-QAC-v3/issues/new?template=pilot.md). Do not post confidential material. You may also evaluate privately without registration.
 
-## Showcase and evaluation
+## Measurements
 
-- [Live showcase](https://underjin950-hash.github.io/ZX-QAC-v3/)
-- [Download the ZeroSource-Eval ZIP](https://github.com/underjin950-hash/ZX-QAC-v3/releases/download/v4.1.3-eval/ZX-QAC-v4.1.3-ZeroSource-Eval-CleanRC.zip)
+Across 226 archived OpenCV timing comparisons per x64 host, geometric mean speedups were 2.76× on Windows and 2.59× on Linux. On each, 222 had direct output checks and four were timing only. Mac results are standalone. [Methods and data](https://underjin950-hash.github.io/ZX-QAC-v3/docs/benchmark.html) · [Recalculate](docs/verify-timings.py)
 
-Unzip the archive. On Python 3.10+, run `python -m pip install numpy <path-to-your-platform-wheel> && python eval_quickstart.py` from the extracted directory, substituting the wheel path for your platform.
+## Licensing
+
+The [v4.1.3 evaluation terms](docs/evaluation-4.1.3.txt) cover internal technical evaluation. Production use, SaaS, redistribution and OEM use require separate written rights. The repository name and root v3 license refer to the earlier benchmark release. [Archived v3 overview](https://github.com/underjin950-hash/ZX-QAC-v3/blob/ba90dae77286e808a1264748b5f69e0a98ecb5bc/README.md)

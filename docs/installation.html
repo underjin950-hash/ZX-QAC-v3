@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZX-QAC | Evaluation installation and API</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="frame docs-body">
+    <p><a href="../index.html#integration">ZX-QAC platforms and integration</a></p>
+    <h1>Evaluation installation and API</h1>
+    <p>Download and extract the <a href="https://github.com/underjin950-hash/ZX-QAC-v3/releases/tag/v4.1.3-eval">evaluation release</a> in a writable folder. Open a shell in the extracted ZIP root. The SDK is v4.1.3-Final, the C ABI is 3.0.0, and the Python wheel version is 4.1.0.</p>
+    <h2>Python quickstart</h2>
+    <p>Use a regular 64-bit CPython build for the target processor. The wheel declares Python 3.10+ and NumPy 1.22 or later. The example uses Python 3.12 and installs NumPy using the configured package index.</p>
+    <p>Windows x64 requires Microsoft Visual C++ v14 x64 and UCRT. Linux x64 requires glibc 2.38+ and libstdc++ with GLIBCXX_3.4.30. On macOS ARM64, the Python wheel targets 14.0+ and the static and shared libraries target 27.2+. Use standard 64-bit CPython 3.10+ with compatible NumPy ≥1.22. For C#, use .NET 8 with the matching shared library. Android is outside this offer.</p>
+    <h3>Windows x64 PowerShell</h3>
+    <pre><code>py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install bin\windows_x64\zxqac-4.1.0-cp310-abi3-win_amd64.whl
+.\.venv\Scripts\python.exe eval_quickstart.py</code></pre>
+    <h3>Linux x64</h3>
+    <pre><code>python3.12 -m venv .venv
+.venv/bin/python -m pip install bin/linux_x64/zxqac-4.1.0-cp310-abi3-linux_x86_64.whl
+.venv/bin/python eval_quickstart.py</code></pre>
+    <h3>macOS ARM64</h3>
+    <pre><code>python3.12 -m venv .venv
+.venv/bin/python -m pip install bin/macos_arm64/zxqac-4.1.0-cp310-abi3-macosx_14_0_arm64.whl
+.venv/bin/python eval_quickstart.py</code></pre>
+    <p>Expect four correctness checks, followed by the local 4K timings. The quickstart uses deterministic in-memory test inputs. See <a href="benchmark.html">benchmark methodology</a> to distinguish these timings from the archived native run.</p>
+
+    <h3>Process decoded arrays</h3>
+    <pre><code>import numpy as np
+import zxqac
+
+document = np.full((256, 320, 3), 215, dtype=np.uint8)
+document[100:112, 40:280] = 30
+clean = zxqac.ocr_clean(document, bg_kernel=33, thresh_kernel=31, bgr=True)
+
+inspection = np.full((256, 320), 128, dtype=np.uint8)
+inspection[80:84, 100:104] = 248
+mask, stats = zxqac.aoi_detect(inspection, kernel=15, threshold=40.0)
+print(clean.shape, mask.shape, stats["defect_count"])</code></pre>
+
+    <h2>C and C++ via the C ABI</h2>
+    <p>Save <a href="c-quickstart.c" download>the C smoke test</a> at the evaluation root. Use <code>include/zx_qac_c.h</code> and the supplied libraries. The same public header exposes the C ABI to C++20. The SDK examples use the C interface. OpenCV is optional.</p>
+    <h3>Windows x64 Developer PowerShell</h3>
+    <pre><code>cl /nologo /std:c11 /DZX_QAC_USE_SHARED /Iinclude c-quickstart.c bin\windows_x64\zx_qac_c.lib
+Copy-Item bin\windows_x64\zx_qac_c.dll .
+.\c-quickstart.exe</code></pre>
+    <h3>Linux x64</h3>
+    <pre><code>cc -std=c11 -Iinclude c-quickstart.c -Lbin/linux_x64 -lzx_qac_c -o c-quickstart
+LD_LIBRARY_PATH="$PWD/bin/linux_x64" ./c-quickstart</code></pre>
+    <h3>macOS ARM64</h3>
+    <pre><code>clang -std=c11 -Iinclude c-quickstart.c -Lbin/macos_arm64 -lzx_qac_c \
+  -Wl,-rpath,@loader_path/bin/macos_arm64 -o c-quickstart
+./c-quickstart</code></pre>
+
+    <h2>C# P/Invoke</h2>
+    <p>Use a .NET project with <code>AllowUnsafeBlocks</code> enabled. Add <code>bindings/csharp/ZxQacNative.cs</code> and copy the matching shared library beside the built executable. The .NET 8 smoke test passed on all three desktop targets. Linux tests used invariant globalization.</p>
+    <pre><code>using System;
+using ZxQac;
+
+Console.WriteLine(ZxQacNative.ActiveSimdName);</code></pre>
+
+    <h2>API conventions</h2>
+    <ul>
+      <li>C callers own source and destination buffers. Set actual stride and buffer sizes when supplying non-packed input or when you need byte-length validation. Keep inputs and destinations live until the call returns.</li>
+      <li>Create and destroy explicit contexts using the C API, or use pooled convenience calls. Use separate reusable contexts for concurrent jobs, and synchronize context reset, disposal, and cache release with work in flight.</li>
+      <li>Check <code>zx_qac_status_t</code> after each operation. <code>ZX_QAC_OK</code> means success. <code>zx_qac_status_string</code> returns a library-owned status string.</li>
+      <li>C descriptor limits include dimensions of up to 65,536 pixels per axis, kernel size up to 129, and up to 128 threads. Individual operations impose format, kernel, stride, and aliasing constraints. Check the public descriptors and the runtime capability query.</li>
+      <li>Use decoded pixel buffers. Core morphology supports grayscale and packed RGB or RGBA-family formats with per-operation restrictions. Vision calls expose separate format enums for operations such as BGR OCR and grayscale AOI.</li>
+    </ul>
+    <p>The distributed <code>include/zx_qac_c.h</code> lists the ABI descriptors, format enums, status values, and entry points. C# marshals these calls through <code>ZxQacNative</code>. Python exposes NumPy arrays through the <code>zxqac</code> module.</p>
+  </main>
+</body>
+</html>
