@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ZX-QAC | Pilot worksheet</title><link rel="stylesheet" href="../product.css"><script src="pilot.js" defer></script></head>
+<body><header><div class="wrap bar"><a href="../index.html" class="brand">ZX-QAC</a><a href="field-check.html">See test results ↗</a></div></header>
+<main class="wrap block">
+<p class="eyebrow">Evaluation kit 4.1.3 &nbsp; / &nbsp; Pilot worksheet</p>
+<h1>What would justify a switch?</h1>
+<p class="lead">Pick a workflow and define success before comparing results. Save a text note on your device. Nothing is submitted.</p>
+<div class="worksheet">
+<section>
+<label for="use">Workload</label><select id="use"><option>Document cleanup</option><option>OCR preprocessing</option><option>Surface inspection</option></select>
+<label for="stage">Stage</label><select id="stage"><option>Planning only</option><option>Installed evaluation kit</option><option>Sample ran successfully</option><option>Testing my own prototype</option><option>Evaluating for a specific deployment</option><option>Blocked during evaluation</option></select>
+<label for="platform">Platform</label><select id="platform"><option>Windows x64</option><option>Linux x64</option><option>macOS ARM64</option></select>
+<label for="goal">Success criterion</label><textarea id="goal" maxlength="280" rows="3" placeholder="Example: reduce background variation without losing faint strokes."></textarea>
+<label for="obs">Observations or blocker</label><textarea id="obs" maxlength="500" rows="4" placeholder="Baseline, input count, hardware, result and failures. Leave blank if untested."></textarea>
+</section>
+<section class="brief"><p class="eyebrow">Local note</p><h2 id="heading">Your test plan</h2>
+<p id="hint"></p><pre id="noteText" aria-live="polite"></pre>
+<button id="export" class="btn">Save text note</button>
+<p class="micro">The file contains what you type. Exclude names, contact details, credentials, internal paths and customer data. Nothing is saved in browser storage by this tool.</p>
+</section></div>
+<noscript>Enable JavaScript for local text export.</noscript>
+<h2>Sharing is optional.</h2>
+<p class="intro">Keep your note for your team or reply privately to the person who invited you. You may also post a sanitized question in the <a href="https://github.com/underjin950-hash/ZX-QAC-v3/issues/1">public pilot discussion</a>. Never post private images, SDK binaries or a generated image review. We ask separately before quoting a participant or identifying an organization.</p>
+</main></body></html>

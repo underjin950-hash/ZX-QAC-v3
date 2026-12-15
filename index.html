@@ -12,13 +12,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a href="#main" class="brand"><svg width="31" height="30" viewBox="0 0 31 30" aria-hidden="true"><path d="M0 0h31L20 8H0zm0 11h31l-11 8H0zm0 11h31l-11 8H0z" fill="currentColor"/></svg>ZX-QAC</a>
 <nav aria-label="Main"><a href="#lab">Image lab</a><a href="#benchmarks">Benchmarks</a><a href="#licensing">Pricing</a><a href="docs/installation.html">Docs</a></nav>
-<a class="contact" href="#pilot">Join a pilot ↗</a></div></header>
+<a class="contact" href="docs/pilot.html">Plan a pilot ↗</a></div></header>
 <main id="main">
 <section class="wrap hero">
 <div><p class="eyebrow">Native CPU SDK &nbsp; / &nbsp; v4.1.3</p>
 <h1>Clean up scans.<br>Isolate defects.</h1>
 <p class="lead">Correct uneven lighting, prepare text for OCR and locate surface blemishes in your own application. Pass pixel buffers to a local C library and get an image or mask back.</p>
-<div class="actions"><a class="btn" href="https://github.com/underjin950-hash/ZX-QAC-v3/releases/download/v4.1.3-eval/ZX-QAC-v4.1.3-ZeroSource-Eval-CleanRC.zip">Get evaluation SDK ↓</a><a href="#lab">Watch demo · 21s</a></div>
+<div class="actions"><a class="btn" href="https://github.com/underjin950-hash/ZX-QAC-v3/releases/download/v4.1.3-eval/ZX-QAC-v4.1.3-ZeroSource-Eval-CleanRC.zip">Get evaluation SDK ↓</a><a href="lab/interactive.html">Try the image viewer ↗</a></div>
 <p class="micro">24.6 MiB ZIP for internal evaluation<br><a href="docs/evaluation-4.1.3.txt">Evaluation terms</a> &nbsp; / &nbsp; <a href="#integration">Requirements and SHA-256</a></p></div>
 <div class="workbench">
 <div class="tabs" role="group" aria-label="Example"><button data-mode="flatten" aria-pressed="false">Lighting</button><button data-mode="ocr" aria-pressed="true">OCR prep</button><button data-mode="aoi" aria-pressed="false">Inspection</button></div>
@@ -37,9 +37,9 @@
 <div class="band" id="lab"><section class="wrap split">
 <div><p class="eyebrow">01 &nbsp; / &nbsp; Image lab</p><h2>Run the same three tests locally.</h2>
 <p>Our C11 sample processes a single image or a stream of grayscale frames. Use the optional Python front end to check the reference pixels, then try your own images on your machine.</p>
-<p>We built and tested this sample on Apple Silicon. It shows internal integration work. The inputs are synthetic and no customer deployment is claimed.</p>
-<div class="actions"><a class="btn" href="lab/ZX-QAC-Image-Lab.zip" download>Download sample ↓</a><a href="https://github.com/underjin950-hash/ZX-QAC-v3/tree/main/lab">View client code</a></div>
-<p class="micro">SDK download required separately. <a href="lab/vectors.txt">Raw pixel hashes</a></p>
+<p>Built and tested on Apple Silicon. You can produce a private HTML comparison of your own image and measure pixel overlap against a labeled mask. The two built-in examples use synthetic images.</p>
+<div class="actions"><a class="btn" href="lab/ZX-QAC-Image-Lab.zip" download>Download sample ↓</a><a href="lab/qac-lab.c">View C client</a></div>
+<p class="micro">SDK download required separately. <a href="lab/vectors.txt">Raw pixel hashes</a> · <a href="lab/walkthrough.mp4">21-second video</a></p>
 </div>
 <div><video controls playsinline preload="none" poster="lab/surface.png" width="1280" height="720" aria-label="Silent comparison of three C library outputs" aria-describedby="transcript" src="lab/walkthrough.mp4"></video>
 <details id="transcript"><summary>Watch notes and settings</summary>
@@ -51,18 +51,27 @@
 <div class="cols">
 <article><h3>1. Check the platform</h3><p>Windows x64 with VC++ v14 and UCRT. Linux x64 with glibc 2.38+ and GLIBCXX_3.4.30. Apple Silicon native libraries target macOS 27.2+ and the Python wheel targets 14.0+.</p><a href="docs/installation.html">Installation and API guide ↗</a></article>
 <article><h3>2. Choose an interface</h3><p>Use C ABI 3.0.0 from C or C++, C# with .NET 8, or the zxqac 4.1.0 wheel with CPython 3.10+ and NumPy 1.22+. These interface versions ship with SDK 4.1.3.</p><a href="docs/c-quickstart.c" download>Get the C smoke test ↓</a></article>
-<article><h3>3. Test your workload</h3><p>Run the kit’s quickstart, build the sample, then run <code>python demo.py verify</code>. For OCR, check recognition on your documents. For inspection, compare the mask with labeled parts.</p><a href="https://github.com/underjin950-hash/ZX-QAC-v3/blob/main/lab/README.md">Sample build instructions ↗</a></article>
+<article><h3>3. Test your workload</h3><p>Run the kit’s quickstart, build the sample, then run <code>python demo.py verify</code>. For OCR, check recognition on your documents. For inspection, compare the mask with labeled parts.</p><a href="lab/README.md">Sample build instructions ↗</a></article>
 </div>
 <details><summary>Evaluation ZIP checksum and release notes</summary><p>SHA-256 &nbsp; <code>9629f01cbc8c7f3d9128665b822ad3f5ac5bd4fe27c27e0bf60d0777339fb1f5</code></p><a href="https://github.com/underjin950-hash/ZX-QAC-v3/releases/tag/v4.1.3-eval">v4.1.3 evaluation release ↗</a></details>
+<details><summary>Sample ZIP checksum</summary><p>SHA-256 &nbsp; <code>c3f0bd69539dd055dff737a60c356990504ab2230dad8c31b90667d15f3e943e</code></p></details>
 </section>
-<section class="wrap block" id="benchmarks"><p class="eyebrow">03 &nbsp; / &nbsp; Publisher benchmarks</p><h2>4K inspection in milliseconds.</h2>
+<div class="band" id="results"><section class="wrap split">
+<div><p class="eyebrow">Publisher test &nbsp; / &nbsp; Scanned document</p>
+<h2>What did the OCR engine read?</h2><p>On one public scan we compared the same five lines with the same recognizer. ZX-QAC prepared each image locally. Tesseract.js then read the text.</p>
+<a href="docs/field-check.html">See all conditions and reproduce the test ↗</a></div>
+<div class="edits"><span>Character edits against 194 reference characters</span><dl><div><dt>Original scan</dt><dd>63</dd></div><div><dt>Lighting corrected</dt><dd>15</dd></div><div><dt>OCR prep</dt><dd>2</dd></div></dl>
+<p class="micro">This result is specific to one image. Under one simulated lighting condition the original scored zero errors and OCR prep introduced two.</p></div>
+</section></div>
+<section class="wrap block" id="benchmarks"><p class="eyebrow">03 &nbsp; / &nbsp; ZX-QAC v4.1.3 benchmarks</p><h2>4K inspection in milliseconds.</h2>
 <p class="intro">A grayscale 3840 × 2160 frame, both defect polarities, 33 × 33 kernel. The mask, pixel count and bounding box matched the OpenCV baseline on each x64 host.</p>
 <table><thead><tr><th scope="col">Platform</th><th scope="col">ZX-QAC</th><th scope="col">OpenCV</th><th scope="col">Threads</th></tr></thead>
 <tbody><tr><th scope="row">Windows x64</th><td>6.17 ms</td><td>23.20 ms</td><td>2</td></tr>
 <tr><th scope="row">Linux x64</th><td>5.14 ms</td><td>21.12 ms</td><td>2</td></tr>
 <tr><th scope="row">macOS ARM64</th><td>0.90 ms</td><td>Untested</td><td>12</td></tr></tbody></table>
-<p class="intro">The x64 figures are medians of 15 timed runs. Across 226 OpenCV comparisons per x64 host, geometric mean speedups were 2.76× on Windows and 2.59× on Linux. Of these, 222 had direct output checks and four were timing only. Results vary by workload. The Mac run used different hardware and thread counts.</p>
-<a href="docs/benchmark.html">See the methodology, CSVs and calculation script ↗</a></section>
+<p class="intro">The x64 figures are medians of 15 timed runs. Across 222 output-checked OpenCV comparisons per x64 host, geometric mean speedups were 2.72× on Windows and 2.57× on Linux. Four timing-only comparisons are excluded. Results vary by workload. The Mac run used different hardware and thread counts.</p>
+<div class="actions"><a class="btn" href="docs/benchmark.html">View results and raw data</a><a href="docs/ZX-QAC-v4.1.3-PublicBenchmark-macOS-arm64.zip">Download Mac benchmark ↓</a></div>
+<p class="micro">The separate Mac benchmark compares three 4K operations with vImage. Requires Apple Silicon, macOS 27.2+ and the v4.1.3 evaluation kit. Ad hoc signed client with buildable source.</p></section>
 <section class="wrap block" id="licensing"><p class="eyebrow">04 &nbsp; / &nbsp; Licensing</p><h2>Choose the scope you need.</h2>
 <p>Proposed USD pricing for internal development and testing. Commercial terms require a written agreement.</p>
 <div class="cols prices"><article><h3>Evaluation</h3><strong>Free</strong><p>Internal technical evaluation, benchmarks and proofs of concept. No production or redistribution.</p><a href="docs/evaluation-4.1.3.txt">Read evaluation terms</a></article>
@@ -70,10 +79,17 @@
 <article><h3>Team</h3><strong>$1,995</strong><p>Up to five named developers in one organization. Perpetual binary SDK license. Optional maintenance renewal at $599 per year.</p></article></div>
 <p class="intro">Developer and Team plans include 12 months of eligible binary updates and standard email help with setup, API use and reproducible defects. Optional priority email support is $299 per organization per year with active coverage.</p>
 <p class="intro">Internal production, SaaS, redistribution and OEM use each require a separate written grant. Engine source and ownership remain outside the Developer and Team plans.</p>
-<a href="https://github.com/underjin950-hash/ZX-QAC-v3/issues/new?title=Licensing%20inquiry&amp;body=Intended%20use%20and%20seat%20count%20%28public%20information%20only%29%3A%20">Ask about licensing publicly ↗</a></section>
-<div class="band" id="pilot"><section class="wrap split"><div><p class="eyebrow">05 &nbsp; / &nbsp; Open invitation</p><h2>Test ZX-QAC in your prototype.</h2><p>We’re inviting developers who work on scanning, OCR or optical inspection to try one representative workflow. You can evaluate privately without registering.</p></div>
+<a href="#support">Check deployment rights and support ↗</a></section>
+<div class="band" id="pilot"><section class="wrap split"><div><p class="eyebrow">05 &nbsp; / &nbsp; Open invitation</p><h2>Test ZX-QAC in your prototype.</h2><p>We are recruiting evaluators for the first external pilots. Try a document or inspection workflow locally. The results above come from our own tests. We have no confirmed customer deployment to report.</p></div>
 <div><h3>What would make it useful?</h3><p>Tell us your platform, the use case and the result you need. Try a local comparison and share a brief summary of what worked or failed. Participation is optional. We’ll ask separately before quoting you or naming your organization.</p><p>GitHub Issues are public. Keep images, company details, credentials and customer data out of the form.</p>
-<a class="btn" href="https://github.com/underjin950-hash/ZX-QAC-v3/issues/new?template=pilot.md">Volunteer on GitHub ↗</a></div></section></div>
-</main>
+<div class="actions"><a class="btn" href="docs/pilot.html">Prepare a private test plan</a><a href="https://github.com/underjin950-hash/ZX-QAC-v3/issues/1">Public invitation ↗</a></div></div></section></div>
+<section class="wrap block" id="support">
+<p class="eyebrow">06 &nbsp; / &nbsp; Publisher and support</p><h2>From evaluation to deployment.</h2>
+<p class="intro">ZX-QAC is an independent software project based in South Korea. It gives developers a local CPU path for two specific jobs, preparing uneven scans for text recognition and finding contrast anomalies on parts. Images stay in the caller’s process when using the native library.</p>
+<details open><summary>Can I ship an application built with the SDK?</summary><p class="intro">The free kit is for internal evaluation. The proposed Developer and Team licenses cover internal development and testing. Before deploying, describe which binaries will run, where they will run, and who receives them. Internal production, hosted services, customer distribution and OEM products each need a separate written agreement. No checkout or commercial entitlement is issued here.</p></details>
+<details><summary>What does a named seat cover?</summary><p class="intro">Count the people who access or integrate the SDK across platforms. Under the proposed terms, a developer working on two supported platforms uses one seat. Optional renewal extends maintenance. The perpetual development license for covered versions remains within its original scope. Priority handling does not guarantee a specific fix date.</p></details>
+<details><summary>How do I report a problem or confirm a version?</summary><p class="intro">Check the package version and checksum under Integration. SDK 4.1.3 ships with C ABI 3.0.0 and Python 4.1.0. Reproduce the problem with a synthetic input, then record the operating system, architecture, interface, dimensions, expected result and observed result. <a href="https://github.com/underjin950-hash/ZX-QAC-v3/issues">Open a public issue</a> for a non-confidential example. Keep the release ZIP and its license together for reproducible tests.</p></details>
+<details><summary>How can I discuss a private evaluation?</summary><p class="intro">If you received an invitation by email, reply to that sender using the same thread. For a new inquiry, <a href="https://github.com/underjin950-hash/ZX-QAC-v3/issues/new?title=Evaluation%20contact%20request">request a contact route</a> using only your GitHub handle. Wait for a private channel before sharing deployment details. Do not publish contact information, files, product keys or customer images.</p></details>
+</section></main>
 <footer class="wrap"><div><strong>ZX-QAC</strong><p>Independently developed and maintained by <a href="https://github.com/underjin950-hash">underjin950-hash</a>.</p></div><div><a href="https://github.com/underjin950-hash/ZX-QAC-v3/issues">Technical support and feedback ↗</a><p>Include your platform, SDK version and a minimal public example.</p></div></footer>
 </body></html>

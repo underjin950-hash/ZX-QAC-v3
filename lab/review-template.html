@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ZX-QAC / Local image review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ee;color:#102f2c;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#102f2c;color:white}.wrap{width:min(94%,1240px);margin:auto}header .wrap,.run,.bar,.caption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap{padding:19px 0}header b{font-size:22px;letter-spacing:-.04em}.mono,label,.kicker{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}header .mono{color:#c4f69e}
+main{padding:36px 0 42px}h1{font-size:clamp(30px,3.5vw,49px);line-height:1.04;letter-spacing:-.05em;margin:0 0 10px}p{margin:6px 0 14px;color:#4a635d}h2{font-size:22px;letter-spacing:-.03em;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start;margin-top:16px}.bar{border-bottom:1px solid #ced8ce;padding:0 0 16px}.bar div{display:flex;gap:6px;flex-wrap:wrap}
+button,select,a{background:transparent;color:#164536;border:1px solid #adbbb4;border-radius:4px;line-height:1.5;font-family:inherit;font-size:14px;font-weight:600;padding:10px 13px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,a:hover,.solid{color:white;background:#125746;border-color:#125746}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ee8726;outline-offset:3px}
+.picture{display:grid;grid-template-columns:minmax(0,1fr);position:relative;--cut:46%;background:#dae3dc;isolation:isolate;overflow:hidden}.picture img{display:block;grid-area:1/1;width:100%;max-height:65vh;object-fit:contain;min-width:0}.picture #processed{clip-path:inset(0 0 0 var(--cut))}.picture:focus-within{outline:3px solid #cc672a}
+.drag{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.rule{position:absolute;top:0;bottom:0;width:2px;background:#143b32;left:var(--cut);box-shadow:0 0 1px white}.rule b{position:absolute;top:50%;transform:translate(-50%,-50%);background:#cbfa99;border-radius:50%;font:700 22px/42px sans-serif;width:42px;text-align:center;border:2px solid}
+.caption{font-size:13px;margin:12px 0 20px}.caption b{color:#134d3e}.caption span{color:#51645d}
+aside{background:white;padding:23px;border-top:3px solid #2a6f55}.kicker{color:#34735b;margin-bottom:12px}.metric{font-size:28px;font-weight:700;letter-spacing:-.04em;line-height:1.25}aside p{font-size:14px}aside a{display:block;text-align:center;margin-top:18px}
+details{padding:14px 0;border-top:1px solid #c7d2c8;font-size:14px}summary{cursor:pointer;font-weight:600}code{display:block;font-size:12px;overflow-wrap:anywhere;margin-bottom:10px}footer{font-size:13px;color:#50685f;padding:24px 0 0}
+@media(max-width:840px){.grid{grid-template-columns:1fr;gap:12px}.wrap{width:91%}button,select{font-size:13px;padding:9px}header .mono{font-size:10px}.caption{gap:6px}.hint{display:none}}
+</style>
+</head><body>
+<header><div class="wrap"><b>ZX-QAC <span style="font-weight:400;color:#b1c9c1">/ Image Lab</span></b><span class="mono">v4.1.3 &nbsp; · &nbsp; Offline review</span></div></header>
+<main class="wrap">
+<div class="run"><div><h1>Inspect the output.</h1><p id="about">This review contains locally generated image data.</p></div>
+<select aria-label="Select synthetic example" id="sample" hidden><option value="0">Document scan</option><option value="1">Surface inspection</option></select></div>
+<noscript>Enable JavaScript for this offline viewer.</noscript>
+<div class="bar"><div role="group" aria-label="Processing mode"><button data-key="flatten">Lighting</button><button data-key="ocr">OCR prep</button><button data-key="aoi">Inspection</button></div><span id="size" class="mono"></span></div>
+<div class="grid"><section style="min-width:0"><div class="picture" id="box"><img id="raw" alt="Original grayscale input"><img id="processed" alt="Processed output"><div class="rule"><b>↔</b></div><input id="drag" class="drag" type="range" min="0" max="100" value="46" aria-label="Original image percentage"></div>
+<div class="caption"><b>Original</b><span class="hint">Drag the divider or use arrow keys.</span><b id="result"></b></div>
+<details><summary>Check the raw pixel fingerprints</summary><p>SHA-256 over row-major Gray8 pixels, excluding PNG headers.</p>Input<code id="sha"></code>Output<code id="hash"></code></details>
+</section>
+<aside aria-live="polite"><div class="kicker">Processing recipe</div><h2 id="title"></h2><p id="recipe"></p><div class="metric" id="metric"></div><p id="detail"></p><p id="score"></p><a id="save" class="solid" download="result.png">Save output PNG</a></aside></div>
+<footer>Generated with a C11 client using the local ZX-QAC SDK. All three outputs are embedded. This viewer makes no network requests. Keep reviews of private images on your device.</footer></main>
+<script>
+const data=/*QAC_DATA*/[];
+const el=id=>document.getElementById(id);
+const copy={
+flatten:['Correct uneven light','33 × 33 background window, gain 1.25.','Grayscale','Inspect shaded areas and faint strokes before thresholding.'],
+ocr:['Separate text from paper','33 × 33 background, 31 × 31 threshold, gain 1.3, C = 12.','Binary image','Compare character errors in the same OCR engine. The SDK prepares pixels for recognition.'],
+aoi:['Find local contrast','33 × 33 window, both polarities, threshold 40.','','Each white pixel is flagged. Adjacent pixels may belong to one mark. Texture can trigger false positives.']};
+function selectMode(mode){
+ const doc=data.images[Number(el('sample').value)], row=doc.results[mode], c=copy[mode];
+ el('raw').src=doc.source; el('processed').src=row.url;
+ el('size').textContent=doc.size.join(' × ')+' px / Gray8';
+ el('title').textContent=c[0];el('recipe').textContent=c[1];el('metric').textContent=c[2]||row.count.toLocaleString('en-US')+' pixels';el('detail').textContent=c[3];
+ const s=row.score;el('score').textContent=s?'Matched '+s.tp+' / Extra '+s.fp+' / Missed '+s.fn+' pixels. IoU '+(s.iou===null?'undefined (empty union)':(100*s.iou).toFixed(2)+'%'):'';
+ el('sha').textContent=doc.digest;el('hash').textContent=row.digest;el('save').href=row.url;el('save').download='zx-qac-'+mode+'.png';
+ document.querySelectorAll('[data-key]').forEach(b=>{const chosen=b.dataset.key===mode;b.setAttribute('aria-pressed',String(chosen));if(chosen)el('result').textContent=b.textContent});
+}
+if(data.images){
+ el('sample').hidden=!data.samples;
+ el('about').textContent=data.samples?'Two synthetic examples processed with the publisher’s C client.':'Private local review. This file contains your image.';
+ el('drag').oninput=()=>el('box').style.setProperty('--cut',el('drag').value+'%');
+ document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>selectMode(b.dataset.key));
+ el('sample').onchange=()=>selectMode(el('sample').value==='1'?'aoi':'ocr');
+ el('sample').onchange();
+}else el('about').textContent='This is a template. Open the HTML file created by review.py.';
+</script></body></html>

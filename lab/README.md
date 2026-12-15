@@ -38,3 +38,30 @@ The C program also accepts a sequence of equal-sized frames through stdin. Examp
     ffmpeg -v error -i clip.mp4 -f rawvideo -pix_fmt gray - | ./qac-lab aoi 960 600 > masks.gray
 
 One context is reused. Timings cover only the SDK calls, excluding decoding, transport and display. Check the process exit code before using any frames. Validate thresholds on representative samples using your own ground truth. Never upload customer images or the SDK to a public issue.
+
+## Review a complete image without a server
+
+Open the standalone interactive example from the product page to explore two built-in synthetic inputs. To use your own image, build the C client above and install Pillow. The following commands create new HTML files. Open the results locally in a browser with JavaScript enabled.
+
+    python review.py --samples controls.html
+    python review.py scan.png private-review.html
+    python review.py part.jpg inspection.html --labels labels.png
+
+Each page embeds the input and all three processed images. Keep it private. The viewer can save a selected output as PNG. The CLI accepts a single opaque image with each side from 33 to 8192 pixels, at most 16,777,216 pixels in total. Use grayscale for reproducibility. Input is EXIF-oriented and converted to Gray8. Provide a 1-bit or 8-bit grayscale label mask in the same orientation and size, with only 255 for a defect and 0 for background. Pixel IoU is the number of matched positive pixels divided by the union of predicted and labeled positives. Empty unions are reported as undefined.
+
+The sample surface label mask is reconstructed from the original synthetic scratch and five spot shapes. It is a geometry check on one fixture. On our Apple Silicon run there were 4,055 matched pixels, 113 extra, zero missed. Independently annotated production parts are required to assess your process.
+
+## Repeat the scanned paragraph check
+
+Optional, separate from the two built-in fixtures. The lab archive contains no third-party documents or OCR model. Use the exact source files below, saving them beside scan-check.py. The script checks their SHA-256 values. Read the source terms before use.
+
+- [page.png](https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/page.png) from scikit-image v0.24.0. Use the original PNG.
+- [eng.traineddata](https://github.com/tesseract-ocr/tessdata_fast/blob/main/eng.traineddata) from tessdata_fast. Expected SHA-256 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2.
+- Manually transcribe the five body lines in the scan into reference.txt. Omit the heading, code and page artifacts. The script checks the hash of the 194 lowercase ASCII letters and digits after stripping other characters.
+- In a fresh local test folder use Node.js and install tesseract.js 7.0.0 with tesseract.js-core 7.0.0. This dependency setup may use a network connection. The OCR script reads the English model locally. Tested with Node 26.13.1 and Pillow 13.0.0.
+
+    npm install --no-save --ignore-scripts tesseract.js@7.0.0 tesseract.js-core@7.0.0
+
+    python scan-check.py page.png reference.txt
+
+Read stdout as CSV. Positive edge loss means darkening at the left edge, negative at the right. Values are Levenshtein edit counts. Zero is best. Each row uses the same scan, with a new English OCR worker per cell (single block, 300 dpi). The four altered lighting conditions are sensitivity checks, not four new documents. See scan-results.csv for the reference run.

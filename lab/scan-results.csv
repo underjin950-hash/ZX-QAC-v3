@@ -1,0 +1,6 @@
+edge_loss,original,flatten,ocr_clean
+0,63,15,2
+30,99,17,1
+60,99,42,0
+-30,24,0,2
+-60,0,0,2

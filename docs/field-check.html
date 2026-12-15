@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZX-QAC | Three ways to prepare one scanned paragraph</title>
+<link rel="stylesheet" href="../product.css"></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../index.html">ZX-QAC</a><nav aria-label="Results"><a href="#scan">Scan</a><a href="#surface">Inspection</a><a href="#repeat">Repeat</a></nav><a href="../lab/interactive.html" class="contact">Image viewer ↗</a></div></header>
+<main>
+<section class="wrap block" id="scan">
+<p class="eyebrow">Publisher test &nbsp; / &nbsp; 15 December 2026</p>
+<h1>One scan, three inputs<br>to the same OCR engine.</h1>
+<p class="lead">On a five-line paragraph, Tesseract needed 63 character edits with the original scan, 15 with lighting correction and 2 after binarization.</p>
+<p class="intro">We tested one scanned page from <a href="https://scikit-image.org/docs/0.24.x/api/skimage.data.html#skimage.data.page">scikit-image</a>. The results describe this crop on this setup. Every additional lighting condition reuses the same source.</p>
+<figure class="bars" aria-label="Character edits required for the original scan">
+<figcaption>Character edits per 194 reference characters &nbsp; / &nbsp; Lower is better</figcaption>
+<div><span>Original</span><i style="width:100%"></i><strong>63</strong></div>
+<div><span>Lighting</span><i style="width:23.81%"></i><strong>15</strong></div>
+<div><span>OCR prep</span><i style="width:3.175%"></i><strong>2</strong></div>
+</figure>
+<h2>What changed under different lighting?</h2>
+<p class="intro">We applied a linear brightness gradient to the input before processing. A 30% loss at the left edge scales brightness there to 70% and leaves the right edge unchanged. Each cell below is an edit count.</p>
+<table><thead><tr><th scope="col">Input condition</th><th scope="col">Original</th><th scope="col">Lighting</th><th scope="col">OCR prep</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original scan</th><td>63</td><td>15</td><td>2</td></tr>
+<tr><th scope="row">Left −30%</th><td>99</td><td>17</td><td>1</td></tr>
+<tr><th scope="row">Left −60%</th><td>99</td><td>42</td><td>0</td></tr>
+<tr><th scope="row">Right −30%</th><td>24</td><td>0</td><td>2</td></tr>
+<tr><th scope="row">Right −60%</th><td>0</td><td>0</td><td>2</td></tr>
+</tbody></table>
+<p class="intro"><strong>When to skip the extra step.</strong> Darkening the right side by 60% gave the recognizer a perfect transcription under this scoring rule. Binarization introduced two errors. Compare a representative set of pages before enabling preprocessing by default.</p>
+<details open><summary>How we counted edits</summary>
+<p class="intro">We processed the full 384 × 191 Gray8 page, then cropped the same five text lines, x = 0–383 and y = 43–139 inclusive. We transcribed the reference by hand and removed everything except lowercase English letters and digits after lowercasing. The score counts the minimum insertions, substitutions and deletions. It ignores case, punctuation, spaces and layout.</p>
+<p class="intro">We ran ZX-QAC 4.1.3 via C ABI 3.0.0 on Apple Silicon. Lighting used a 33 × 33 background window and gain 1.25. OCR prep used a 33 × 33 background window, gain 1.3, a 31 × 31 threshold window and C = 12. Each image went to a fresh Tesseract.js 7.0.0 worker with the same English LSTM model, single-block mode and 300 dpi setting. ZX-QAC prepares the image. Tesseract reads the text.</p>
+<a href="../lab/scan-results.csv">Download the five rows as CSV</a></details>
+</section>
+<div class="band" id="surface"><section class="wrap split">
+<div><p class="eyebrow">Separate control &nbsp; / &nbsp; Synthetic surface</p>
+<h2>Where did the mask spill over?</h2>
+<p>We compared the output against the geometry of one simulated scratch and five spots. The mask matched all 4,055 labeled pixels and flagged 113 extra background pixels. The intersection over union was 97.29%.</p>
+<p>This is one synthetic control. It cannot estimate a factory reject rate. For a production study, measure both missed parts and false rejects on independently labeled images.</p>
+<a href="../lab/surface-labels.png">Reference mask</a> &nbsp; <a href="../lab/aoi.png">SDK mask</a></div>
+<figure class="overlay"><img src="../lab/inspection-overlay.png" width="960" height="600" alt="Matched pixels in green and excess pixels in orange over a simulated surface"><figcaption>Green marks a match. Orange marks extra pixels. <a href="../lab/inspection-overlay.png">Full resolution ↗</a></figcaption></figure>
+</section></div>
+<section class="wrap block" id="repeat"><p class="eyebrow">Reproduction</p><h2>Check your own result.</h2>
+<p class="intro">Download the <a href="https://github.com/underjin950-hash/ZX-QAC-v3/releases/tag/v4.1.3-eval">evaluation SDK</a> and <a href="../lab/ZX-QAC-Image-Lab.zip">sample client</a> separately. Follow the included README to build the C program. The scan and recognizer model are separate downloads. The script checks their hashes and the normalized transcription before running.</p>
+<pre class="commands"><code>python demo.py verify
+python review.py --samples controls.html
+python scan-check.py page.png reference.txt</code></pre>
+<p class="intro">For your own inspection image, supply an aligned 0/255 reference mask. White means a marked defect. Leave out the labels if you only need a visual review.</p>
+<pre class="commands"><code>python review.py part.png local.html --labels labels.png</code></pre>
+<p class="micro">The generated page embeds the image and the results. Keep it private. Use the <a href="pilot.html">pilot worksheet</a> to prepare a separate text summary.</p>
+</section></main></body></html>

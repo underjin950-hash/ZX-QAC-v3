@@ -77,3 +77,24 @@ body{font-size:16px}
 button{flex:1;font-size:13px;padding:10px 3px}.readout{font-size:12px}#note{font-size:13px}
 th,td{font-size:12px;padding:12px 3px}.actions{font-size:15px}
 }
+
+.bars{background:#fff;border:1px solid var(--rule);padding:clamp(14px,3vw,36px);margin:34px 0 62px;max-width:900px}
+.bars figcaption{color:var(--muted);font-size:14px;margin-bottom:16px}
+.bars>div{display:grid;grid-template-columns:85px 1fr 38px;gap:15px;align-items:center;padding:9px 0;font-size:15px}
+.bars i{display:block;height:19px;background:#50706b}.bars>div:nth-of-type(2) i{background:#19855f}.bars>div:last-child i{background:#84c750}
+.bars strong{text-align:right;font-variant-numeric:tabular-nums}
+#scan td:nth-child(2){background:transparent;font-weight:400}
+.overlay{margin:0}.overlay img{display:block;width:100%;height:auto}.overlay figcaption{font-size:13px;padding-top:12px}
+.commands{padding:20px;overflow:auto;background:#e7eee6;max-width:80ch;font-size:15px}
+.worksheet{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:44px 0 64px}
+.worksheet>*{min-width:0}.worksheet select,.worksheet textarea{display:block;padding:12px;width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #768f88;border-radius:3px;margin:7px 0 22px}
+.worksheet label{font-size:15px;font-weight:650}
+.brief{padding:clamp(18px,3vw,40px);background:white;border-top:3px solid var(--accent);align-self:start}
+.brief h2{font-size:32px}.brief pre{overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.6 ui-monospace,monospace;background:#f0f5ed;padding:18px}
+.brief button.btn{background:var(--ink);color:white}.brief button.btn:hover{background:var(--accent)}
+@media(max-width:840px){.worksheet{grid-template-columns:1fr;gap:24px}}
+.edits span{color:#cfe5d7;font-size:15px}.edits dl{margin:12px 0}.edits dl>div{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #3c5955;padding:4px 0;gap:14px}
+.edits dd{font-size:38px;font-weight:640;letter-spacing:-.05em;margin:0;font-variant-numeric:tabular-nums}.edits dl>div:last-child{color:var(--lime)}
+#support details{border-top:1px solid var(--rule);padding-top:18px}
+#support summary{font-size:19px}
+@media(max-width:390px){nav{font-size:12px}.readout{font-size:11px}.tabs button{font-size:12px}.actions .btn{padding-inline:14px}}
